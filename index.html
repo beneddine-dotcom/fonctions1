@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عموميات على الدوال العددية — سلسلة تمارين رقم 04 | السنة الأولى ثانوي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'none'}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+<style>
+:root{--main:#0b6e4f;--gold:#e2960a;--band:#f0f8f4;--bg:#f7f4ee;--card:#fff;--ink:#121826;--soft:#c5d9cf;--shadow:0 6px 22px rgba(11,110,79,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--main:#4fd1a5;--gold:#ffb066;--band:#16282e;--bg:#0f1a1e;--card:#18262b;--ink:#e6eef0;--soft:#2c3f46;--shadow:0 6px 22px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--main:#4fd1a5;--gold:#ffb066;--band:#16282e;--bg:#0f1a1e;--card:#18262b;--ink:#e6eef0;--soft:#2c3f46;--shadow:0 6px 22px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.9 'Amiri','Traditional Arabic',serif;background-image:radial-gradient(circle at 15% 0,var(--band),transparent 40%)}
+mjx-container{direction:ltr;display:inline-block!important;margin:0 .15em!important}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft)}
+.bar b{color:var(--main);font-size:1.05em;margin-inline-end:auto}
+button{font:inherit;cursor:pointer;border:1px solid var(--soft);background:var(--card);color:var(--ink);border-radius:12px;padding:4px 14px;transition:.2s}
+button:hover{border-color:var(--main);transform:translateY(-1px)}
+button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.bar a.pri{font:inherit;border-radius:12px;padding:4px 14px;background:var(--gold);color:#121826;text-decoration:none;transition:.2s;font-weight:700}
+.bar a.pri:hover{transform:translateY(-1px);filter:brightness(1.08)}
+main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
+.cover{text-align:center;background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:34px 20px;margin-bottom:26px;border:1px solid var(--soft);animation:rise .7s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.badge{width:150px;height:150px;margin:0 auto 14px;border-radius:50%;background:var(--band);border:5px solid var(--main);display:grid;place-content:center;font:700 32px/1.1 'Amiri',serif;color:var(--main);outline:1px solid var(--soft);outline-offset:-14px}
+.badge i{font-style:normal;color:var(--gold);border-top:2px solid var(--main);display:block;margin-top:4px}
+.cover h1{font-size:2em;color:var(--main);margin:.2em 0}
+.cover h2{font-size:1.2em;color:var(--gold);margin:.1em 0 .6em}
+.rule{width:140px;height:3px;background:var(--main);margin:10px auto;border-radius:3px}
+.by{display:inline-block;background:var(--band);color:var(--main);font-weight:700;padding:6px 22px;border-radius:12px;margin-top:10px}
+h3.sec{background:var(--main);color:#fff;text-align:center;border-radius:14px;padding:4px 10px;margin:28px 0 14px;font-size:1.1em}
+.exo{background:var(--card);border:1px solid var(--soft);border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow);animation:rise .5s both}
+.exo h4{margin:0 0 8px;color:var(--main);font-size:1.05em}
+.exo .q{margin:6px 0}
+.exo .sub{margin-inline-start:1.4em}
+.exo .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:600px){.exo .duo{grid-template-columns:1fr}}
+.hide{display:none!important}
+body.print{--card:#fff;--bg:#fff;--ink:#111;--band:#ebf3f6;--soft:#d0dbe1;--main:#075466;--gold:#d66036;background:#fff;background-image:none}
+body.print .bar{display:none}
+body.print .exo,body.print .cover{box-shadow:none;animation:none;break-inside:avoid}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>📘 عموميات على الدوال العددية</b>
+  <button data-f="all" class="on">الكل</button>
+  <button data-f="exos">التمارين</button>
+  <button id="theme" title="الوضع الليلي">🌓</button>
+  <a class="pri" href="fonctions1.pdf" download="fonctions1.pdf">⬇ تحميل PDF</a>
+</div>
+<main>
+  <section class="cover">
+    <div class="badge">\(f\)<i>\(D_f\)</i></div>
+    <h1>عموميات على الدوال العددية</h1>
+    <h2>سلسلة تمارين رقم 04 — السنة الأولى ثانوي جذع مشترك علوم وتكنولوجيا</h2>
+    <div class="rule"></div>
+    <div style="color:var(--main);font-weight:700">مجموعة التعريف · اتجاه التغير · القيم الحدية · الشفعية · القراءة البيانية</div>
+    <div style="color:var(--main)">الأستاذ: بن الدين بويعقوب</div>
+  </section>
+
+  <h3 class="sec" data-k="exos">التمارين</h3>
+
+  <!-- 01 -->
+  <section class="exo" data-k="exos">
+    <h4>التمرين 01 — مجموعة التعريف</h4>
+    <div class="q">عيّن مجموعة تعريف الدالة \(f\) في كل حالة:</div>
+    <div class="duo">
+      <div>1) \(f(x)=x^{2}-\dfrac{5}{x}\)</div>
+      <div>2) \(f(x)=\dfrac{2x+1}{x^{2}+x-6}\)</div>
+      <div>3) \(f(x)=\sqrt{2x-6}\)</div>
+      <div>4) \(f(x)=\dfrac{x+3}{\sqrt{4-x^{2}}}\)</div>
+      <div>5) \(f(x)=\dfrac{1}{|x-3|}\)</div>
+      <div>6) \(f(x)=\sqrt{x^{2}+x+1}\)</div>
+      <div>7) \(f(x)=\sqrt{x-1}+\sqrt{5-x}\)</div>
+      <div>8) \(f(x)=\dfrac{x-2}{|x|-1}\)</div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="exo" data-k="exos">
+    <h4>التمرين 02 — اتجاه التغير على مجال</h4>
+    <div class="q">ادرس اتجاه تغيّر \(f\) على \(I\):</div>
+    <div class="q">1) \(f(x)=4x-9\) ؛ \(I=\mathbb{R}\)</div>
+    <div class="q">2) \(f(x)=x^{2}-4x+1\) ؛ \(I=[2;+\infty[\)</div>
+    <div class="q">3) \(f(x)=2-\sqrt{x+1}\) ؛ \(I=[-1;+\infty[\)</div>
+    <div class="q">4) \(f(x)=\dfrac{3}{x-1}+2\) ؛ \(I=]1;+\infty[\)</div>
+    <div class="q">5) \(f(x)=\dfrac{1}{\sqrt{5-x}}\) ؛ \(I=]-\infty;5[\)</div>
+    <div class="q">6) \(f(x)=-2x^{2}+8x\) ؛ \(I=]-\infty;2]\)</div>
+  </section>
+
+  <!-- 03 -->
+  <section class="exo" data-k="exos">
+    <h4>التمرين 03 — الدوال الزوجية والفردية</h4>
+    <div class="q">ادرس شفعية \(f\):</div>
+    <div class="duo">
+      <div>1) \(f(x)=x^{2}+\dfrac{1}{x^{2}}\)</div>
+      <div>2) \(f(x)=x^{3}-5x\)</div>
+      <div>3) \(f(x)=\sqrt{x^{2}+1}-|x|\)</div>
+      <div>4) \(f(x)=\dfrac{x}{x^{2}+4}\)</div>
+      <div>5) \(f(x)=x^{2}+x\)</div>
+      <div>6) \(f(x)=|x+1|-|x-1|\)</div>
+      <div>7) \(f(x)=x^{2020}-3\)</div>
+      <div>8) \(f(x)=\dfrac{1}{x^{3}}+x\)</div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="exo" data-k="exos">
+    <h4>التمرين 04 — استنتاج عبارة دالة</h4>
+    <div class="q">\(f\) على \(\mathbb{R}\) بـ \(f(x)+4f(-x)=5x^{2}-2|x|+10\).<br>بيّن أن \(f\) زوجية، ثم استنتج \(f(x)\).</div>
+    <div class="q">\(g\) على \(\mathbb{R}\) بـ \(g(x)+2g(-x)=3x^{3}-6x\).<br>بيّن أن \(g\) فردية، ثم استنتج \(g(x)\).</div>
+  </section>
+
+  <!-- 05 -->
+  <section class="exo" data-k="exos">
+    <h4>التمرين 05 — دراسة دالة</h4>
+    <div class="q">\(f(x)=1+\dfrac{2}{x-3}\).</div>
+    <div class="q">1) عيّن \(D\).</div>
+    <div class="q">2) احسب \(f(0)\)، \(f(1)\)، \(f(5)\)، \(f(3+\sqrt2)\).</div>
+    <div class="q">3) جد سوابق \(0\).</div>
+    <div class="q">4) عيّن \(\alpha\)، \(\beta\) حيث \(A(\alpha;3)\) و\(B(7;\beta)\) تنتميان إلى \((C_f)\).</div>
+    <div class="q">5) ادرس اتجاه التغير على \(]-\infty;3[\) و\(]3;+\infty[\)، ثم جدول التغيرات.</div>
+    <div class="q">6) بيّن \(f(x)=\dfrac{x-1}{x-3}\)، ثم حلّ \(f(x)\le0\) في \(D\).</div>
+  </section>
+
+  <!-- 06: بدون رسم، الأسئلة فقط -->
+  <section class="exo" data-k="exos">
+    <h4>التمرين 06 — قراءة بيانية لمنحنى</h4>
+    <div class="q">باستعمال \((C_f)\) (انظر ملف PDF المرفق أو الكتاب):</div>
+    <div class="q">1) عيّن \(D_f\).</div>
+    <div class="q">2) عيّن \(f(-3)\)، \(f(0)\)، \(f(1)\).</div>
+    <div class="q">3) حلّ بيانيًا \(f(x)=0\) و\(f(x)=2\).</div>
+    <div class="q">4) جدول إشارة \(f\).</div>
+    <div class="q">5) القيم الحدية.</div>
+    <div class="q">6) جدول تغيرات \(f\).</div>
+    <div class="q">7) حلّ بيانيًا \(f(x)<0\).</div>
+    <div class="q">8) قارن \(f(0.2)\) و\(f(0.6)\).</div>
+  </section>
+
+  <!-- 07 -->
+  <section class="exo" data-k="exos">
+    <h4>التمرين 07 — قراءة جدول تغيرات</h4>
+    <div class="q">\(f\) معرفة على \([-6;5]\) بجدول تغيراتها (انظر ملف PDF أو الكتاب):</div>
+    <div class="q">1) أ) سوابق \(0\)؟ ب) إشارة \(f(x)\).</div>
+    <div class="q">2) القيم الحدية.</div>
+    <div class="q">3) قارن \(f(-5)\) و\(f(-4)\)، ثم \(f(-2)\) و\(f(-1)\)، ثم \(f(1)\) و\(f(1.5)\).</div>
+    <div class="q">4) عدد حلول \(f(x)=1\) مع التبرير.</div>
+    <div class="q">5) جدول تغيرات \(g(x)=f(x)+2\) و\(h(x)=-2f(x)\).</div>
+  </section>
+
+  <!-- 08 -->
+  <section class="exo" data-k="exos">
+    <h4>التمرين 08 — دالتان وتمثيلان بيانيان</h4>
+    <div class="q">\(f\) و\(g\) ممثلتان بيانيًا (انظر ملف PDF أو الكتاب).</div>
+    <div class="q">بقراءة بيانية:</div>
+    <div class="q">1) عيّن \(D_f\) و\(D_g\).</div>
+    <div class="q">2) عيّن \(f(0)\)، \(f(-2)\)، \(g(1)\)، \(g(-3)\).</div>
+    <div class="q">3) شفعية \(f\) مع التعليل.</div>
+    <div class="q">4) القيم الحدية لـ \(f\).</div>
+    <div class="q">5) جدول تغيرات \(f\) و\(g\).</div>
+    <div class="q">6) حلّ بيانيًا: \(f(x)=0\)، \(g(x)\le0\)، \(f(x)=g(x)\)، \(f(x)>g(x)\).</div>
+    <div class="q">7) \(g\) تآلفية: عيّن \(g(x)\). وبفرض \(f(x)=ax^2+b\)، عيّن \(a\) و\(b\).</div>
+  </section>
+
+  <!-- 09 -->
+  <section class="exo" data-k="exos">
+    <h4>التمرين 09 — دالة بقيمة مطلقة</h4>
+    <div class="q">\(f(x)=|2x-4|-x+1\).</div>
+    <div class="q">1) اكتب \(f(x)\) دون رمز القيمة المطلقة.</div>
+    <div class="q">2) حلّ \(f(x)=0\) وفسّر بيانيًا.</div>
+    <div class="q">3) ادرس اتجاه التغير على \(]-\infty;2]\) و\([2;+\infty[\)، ثم جدول التغيرات.</div>
+    <div class="q">4) استنتج القيمة الحدية.</div>
+    <div class="q">5) أنشئ \((C_f)\).</div>
+    <div class="q">6) حلّ بيانيًا \(f(x)\le0\) ثم تحقّق جبريًا.</div>
+  </section>
+
+  <!-- 10 -->
+  <section class="exo" data-k="exos">
+    <h4>التمرين 10 — قراءة بيانية لدالة</h4>
+    <div class="q">\(f\) ممثلة بمنحنى \((C_f)\) (انظر ملف PDF أو الكتاب).</div>
+    <div class="q">1) بقراءة بيانية: أ) عيّن \(f(0)\)، \(f(-1)\)، \(f(-2)\)، \(D_f\). ب) سوابق \(0\) و\(3\). جـ) جدول تغيرات \(f\). د) حلّ \(f(x)>0\).</div>
+    <div class="q">2) \(f(x)=ax^2+bx+c\): أ) اكتب \(f(-1)\)، \(f(0)\)، \(f(1)\) بدلالة \(a,b,c\). ب) جد \(a,b,c\).</div>
+    <div class="q">3) \(g\) تآلفية تمر بـ \(A(-3;0)\) و\(B(0;3)\): أ) عيّن \(g(x)\) وارسم \((D)\). ب) حلّ \(f(x)=g(x)\) و\(f(x)\ge g(x)\).</div>
+  </section>
+
+  <!-- 11 -->
+  <section class="exo" data-k="exos">
+    <h4>التمرين 11 — دالة زوجية وجدول تغيرات جزئي</h4>
+    <div class="q">\(f\) زوجية، جدول تغيراتها جزئي (انظر ملف PDF أو الكتاب):</div>
+    <div class="q">1) عيّن \(D_f\)، ثم أكمل الجدول.</div>
+    <div class="q">2) قارن \(f(-2)\) و\(f(-1.5)\)، ثم \(f(4)\) و\(f(4.5)\).</div>
+    <div class="q">3) سوابق \(0\)، ثم إشارة \(f(x)\).</div>
+    <div class="q">4) القيم الحدية.</div>
+    <div class="q">5) أنشئ \((C_f)\).</div>
+  </section>
+
+  <!-- 12 -->
+  <section class="exo" data-k="exos">
+    <h4>التمرين 12 — دالة معرفة بدستور وتمثيل بياني</h4>
+    <div class="q">\(f(x)=\dfrac{x}{x^{2}-4}\).</div>
+    <div class="q">1) حلّ \(x^{2}-4=0\)، ثم استنتج \(D_f\).</div>
+    <div class="q">2) احسب \(f(0)\)، \(f(1)\)، \(f(3)\).</div>
+    <div class="q">3) ادرس شفعية \(f\) وفسّر بيانيًا.</div>
+    <div class="q">4) استنتج \(f(-1)\) و\(f(-3)\).</div>
+    <div class="q">5) جزء من \((C_f)\) (انظر ملف PDF أو الكتاب).</div>
+    <div class="q">أ) أكمل رسم \((C_f)\) على \(D=[-4;4]\setminus\{-2;2\}\).</div>
+    <div class="q">ب) جدول تغيرات \(f\) على \(D\).</div>
+    <div class="q">جـ) جدول إشارة \(f(x)\) على \(D\).</div>
+  </section>
+
+  <!-- 13 -->
+  <section class="exo" data-k="exos">
+    <h4>التمرين 13 — مسألة هندسية: المساحة الصغرى</h4>
+    <div class="q">\(ABCD\) مربع ضلعه \(6\,\text{cm}\). النقط \(M,N,P,Q\) على الأضلاع بحيث \(AM=BN=CP=DQ=x\). الرباعي \(MNPQ\) مربع (انظر ملف PDF أو الكتاب).</div>
+    <div class="q">1) بيّن \(MN^{2}=2x^{2}-12x+36\).</div>
+    <div class="q">2) اكتب \(f(x)\) (مساحة \(MNPQ\)) بدلالة \(x\).</div>
+    <div class="q">3) تحقّق \(f(x)=2(x-3)^{2}+18\).</div>
+    <div class="q">4) ادرس اتجاه التغير على \([0;3]\) و\([3;6]\)، ثم جدول التغيرات.</div>
+    <div class="q">5) استنتج \(x\) التي تجعل المساحة أصغر، وعيّنها.</div>
+    <div class="q">6) هل توجد \(x\) بحيث المساحة تساوي \(20\)؟ و\(10\)؟ علّل.</div>
+  </section>
+
+  <div style="text-align:center;margin:24px 0">
+    <a class="pri" style="padding:8px 22px;border-radius:14px;font-size:1.05em" href="fonctions1.pdf" download="fonctions1.pdf">⬇ تحميل الملف PDF: fonctions1.pdf</a>
+  </div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+function typeset(el){ if(window.MathJax&&MathJax.typesetPromise) return MathJax.typesetPromise(el?[el]:undefined).catch(()=>{}); }
+(function wait(){ if(window.MathJax&&MathJax.typesetPromise) typeset(); else setTimeout(wait,150); })();
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f; document.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('hide',f!=='all'&&e.dataset.k!==f));
+});
+$('#theme').onclick=()=>{const h=document.documentElement,dark=getComputedStyle(h).getPropertyValue('--bg').trim()==='#0f1a1e';h.dataset.theme=dark?'light':'dark';};
+</script>
+</body>
+</html>
